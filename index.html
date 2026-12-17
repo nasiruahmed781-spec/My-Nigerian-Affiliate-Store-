@@ -1,0 +1,149 @@
+Madalla! 🎉 Ka yi daidai. Na ga cewa ka saka sunan `index.html` cikin repository ɗin da ya dace.
+
+Yanzu mataki na gaba shi ne saka lambar website ɗin.
+
+Muhimmi: Kada ka danna Commit changes tukuna.
+
+### Mataki na 3: Kwafa lambar website
+
+Danna maɓallin Copy a ƙasa, sannan ka manna lambar a babban wurin da aka rubuta `Enter file contents here`.
+
+```html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nigeria Online Work Deals</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#172b4d}
+header{background:#102a43;color:white;padding:18px}
+nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:bold}
+button,a{cursor:pointer}
+.lang{padding:10px;border:0;border-radius:8px;background:#f5b942;font-weight:bold}
+.hero{background:linear-gradient(120deg,#102a43,#1769aa);color:white;padding:65px 6%;text-align:center}
+.hero h1{font-size:36px}
+.hero p{max-width:650px;margin:15px auto;line-height:1.7}
+.cta{display:inline-block;background:#f5b942;color:#102a43;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:bold}
+main{max-width:1100px;margin:35px auto;padding:0 15px}
+h2{text-align:center}
+.search{width:100%;padding:14px;border:1px solid #ccc;border-radius:9px;margin:15px 0}
+.filters{text-align:center;margin-bottom:20px}
+.filters button{padding:10px;margin:4px;border:0;border-radius:20px;background:#dce8f3}
+.filters button.active{background:#102a43;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px}
+.card{background:white;padding:22px;border-radius:14px;box-shadow:0 4px 15px #0001}
+.card .emoji{font-size:32px}
+.card p{color:#60738a;line-height:1.6;font-size:14px}
+.card a{display:inline-block;background:#1769aa;color:white;text-decoration:none;padding:10px 14px;border-radius:7px;font-size:13px}
+.steps{background:#e8f1f8;padding:30px;margin-top:35px;border-radius:14px}
+.steps p{line-height:1.8}
+footer{background:#102a43;color:white;text-align:center;padding:30px;margin-top:40px}
+.small{font-size:12px;color:#d4e0eb}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<div class="logo">🇳🇬 Nigeria Online Work Deals</div>
+<button class="lang" onclick="toggleLang()">Hausa</button>
+</nav>
+</header>
+
+<section class="hero">
+<h1 id="heading">Find Digital Tools to Grow Online</h1>
+<p id="intro">Discover online courses, website builders, graphic design tools and AI tools to help you learn and build your online business.</p>
+<a class="cta" href="#deals" id="explore">Explore Resources</a>
+</section>
+
+<main id="deals">
+<h2 id="title">Explore Digital Resources</h2>
+<input class="search" id="search" placeholder="Search courses, design, AI..." oninput="render()">
+<div class="filters">
+<button class="active" onclick="filter('all',this)">All</button>
+<button onclick="filter('courses',this)">Courses</button>
+<button onclick="filter('web',this)">Websites</button>
+<button onclick="filter('design',this)">Design</button>
+<button onclick="filter('ai',this)">AI Tools</button>
+</div>
+<div class="grid" id="products"></div>
+
+<div class="steps">
+<h2 id="how">How It Works</h2>
+<p id="steps">
+1. Discover useful digital tools.<br>
+2. Compare features and prices.<br>
+3. Visit the official website and choose what works for you.
+</p>
+</div>
+<p style="font-size:12px;color:#60738a">
+Affiliate disclosure: We may earn a commission if you purchase through qualifying affiliate links, at no extra cost to you. Some links are currently ordinary official website links, not affiliate links.
+</p>
+</main>
+
+<footer>
+<strong>Nigeria Online Work Deals</strong>
+<p class="small">Learn • Create • Grow</p>
+<p class="small">Digital opportunities in Hausa and English.</p>
+</footer>
+
+<script>
+const items=[
+{cat:"courses",icon:"🎓",name:"Coursera",ha:"Coursera - Kwas-kwasai",desc:"Learn technology, business and professional skills.",hdesc:"Koyi fasahar zamani, kasuwanci da sana'o'i.",url:"https://www.coursera.org/"},
+{cat:"courses",icon:"📚",name:"Udemy",ha:"Udemy - Koyon sana'a",desc:"Explore practical online courses and lessons.",hdesc:"Nemo darussa da kwasa-kwasan sana'o'i.",url:"https://www.udemy.com/"},
+{cat:"web",icon:"🌐",name:"WordPress",ha:"WordPress - Gina website",desc:"Create blogs, business websites and online stores.",hdesc:"Gina blog, website na kasuwanci da online shop.",url:"https://wordpress.org/"},
+{cat:"web",icon:"🧩",name:"Wix",ha:"Wix - Gina website",desc:"Build websites using a visual website builder.",hdesc:"Gina website cikin sauki ba tare da coding ba.",url:"https://www.wix.com/"},
+{cat:"design",icon:"🎨",name:"Canva",ha:"Canva - Zane-zane",desc:"Create flyers, posters and social media designs.",hdesc:"Kirkiri flyer, poster da zane-zanen sada zumunta.",url:"https://www.canva.com/"},
+{cat:"design",icon:"🖌️",name:"Adobe Express",ha:"Adobe Express",desc:"Create promotional graphics and short videos.",hdesc:"Kirkiri tallace-tallace da gajerun bidiyo.",url:"https://www.adobe.com/express/"},
+{cat:"ai",icon:"🤖",name:"Grammarly",ha:"Grammarly",desc:"Improve your writing, spelling and grammar.",hdesc:"Gyara rubutunka da kuskuren rubutu.",url:"https://www.grammarly.com/"},
+{cat:"ai",icon:"✍️",name:"Writesonic",ha:"Writesonic",desc:"Explore AI-assisted writing and content tools.",hdesc:"Yi amfani da AI wajen taimakon rubutu.",url:"https://writesonic.com/"}
+];
+let lang="en",cat="all";
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let found=items.filter(x=>(cat==="all"||x.cat===cat)&&(x.name+" "+x.ha+" "+x.desc+" "+x.hdesc).toLowerCase().includes(q));
+document.getElementById("products").innerHTML=found.map(x=>`
+<div class="card">
+<div class="emoji">${x.icon}</div>
+<h3>${lang==="en"?x.name:x.ha}</h3>
+<p>${lang==="en"?x.desc:x.hdesc}</p>
+<a href="${x.url}" target="_blank" rel="noopener">Visit Official Website ↗</a>
+</div>`).join("")||"<p>No resources found.</p>";
+}
+function filter(c,b){
+cat=c;
+document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+render();
+}
+function toggleLang(){
+lang=lang==="en"?"ha":"en";
+document.querySelector(".lang").textContent=lang==="en"?"Hausa":"English";
+document.getElementById("heading").textContent=lang==="en"?"Find Digital Tools to Grow Online":"Nemo kayan aikin dijital domin ci gaba";
+document.getElementById("intro").textContent=lang==="en"?"Discover online courses, website builders, graphic design tools and AI tools to help you learn and build your online business.":"Binciki kwasa-kwasan intanet, kayan gina website, zane-zane da kayan AI domin koyon sana'o'in intanet.";
+document.getElementById("explore").textContent=lang==="en"?"Explore Resources":"Duba Kayan Aiki";
+document.getElementById("title").textContent=lang==="en"?"Explore Digital Resources":"Binciki Kayan Aikin Dijital";
+document.getElementById("how").textContent=lang==="en"?"How It Works":"Yadda Yake Aiki";
+document.getElementById("steps").innerHTML=lang==="en"?"1. Discover useful digital tools.<br>2. Compare features and prices.<br>3. Visit the official website and choose what works for you.":"1. Nemo kayan aikin dijital masu amfani.<br>2. Kwatanta fasaloli da farashi.<br>3. Ziyarci shafin kamfani ka zabi abin da ya dace da kai.";
+render();
+}
+render();
+</script>
+</body>
+</html>
+```
+
+### Mataki na 4: Ajiye website
+
+* Manna lambar a wurin `Enter file contents here`.
+
+* Danna Commit changes.
+
+* Idan ya sake tambaya, ka tabbatar da Commit changes.
+
+Ka turo min screenshot bayan ka manna lambar. Zan taimaka maka kunna GitHub Pages domin website ɗinka ya samu adireshin intanet.
+
+Lura: Links ɗin yanzu official website links ne; ba affiliate tracking links ba tukuna. Za mu ƙara affiliate links bayan haka.
